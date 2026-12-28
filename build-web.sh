@@ -12,3 +12,4 @@ cp web/loading.js "$output/"
   cat src/game.js
   printf '%s\n' '})();'
 } > "$output/game.js"
+python3 web/build-offline.py "$output"
