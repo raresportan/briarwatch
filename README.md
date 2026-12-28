@@ -1,5 +1,7 @@
 # Briarwatch
 
+A cartoon tower defense game: build and upgrade towers to keep the Thorn King's waves from the gate across three valleys.
+
 [Play in browser](https://raresportan.github.io/briarwatch/)
 
 ![Briarwatch screenshot](Briarwatch.png)
