@@ -1,4 +1,22 @@
-const hud=document.getElementById('hud'),ground=document.getElementById('world'),hot='#ffbb29',mint='#bcff5c',ice='#6cfaff',flame='#ff4219';let c,t=0,map,route,length,pads,level=window.savedRealm||0
+const browserSaveKey='astra-games/briarwatch/valley'
+const browserPlay=location.protocol==='http:'||location.protocol==='https:'
+
+function loadLevel(){
+ if(!browserPlay)return window.savedRealm||0
+ try{
+  const saved=Number(localStorage.getItem(browserSaveKey))
+  return Number.isInteger(saved)&&saved>=0&&saved<3?saved:0
+ }catch{return 0}
+}
+function saveLevel(valley){
+ const native=window.webkit?.messageHandlers?.save
+ if(native)native.postMessage(valley)
+ else if(browserPlay){
+  try{localStorage.setItem(browserSaveKey,String(valley))}catch{}
+ }
+}
+
+const hud=document.getElementById('hud'),ground=document.getElementById('world'),hot='#ffbb29',mint='#bcff5c',ice='#6cfaff',flame='#ff4219';let c,t=0,map,route,length,pads,level=loadLevel()
 const {sin,cos,PI,abs,max,min,hypot,sqrt,floor,atan2}=Math,TAU=PI*2
 let seed=123,rnd=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296),r=(a,b)=>a+rnd()*(b-a),pick=a=>a[floor(rnd()*a.length)],clamp=(n,a,b)=>max(a,min(b,n))
 const maps=[
@@ -62,7 +80,7 @@ function say(s){toast=s;notice=2.15}
 function begin(l){
  level=l;help=false;flight=null;rumble=arrival=bells=0;bursts=[];
  build();Object.assign(pads[0],{type:0,rank:1,cost:60});gold=170;hearts=15;wave=0;speed=1;stage='plan';paused=false;selected=hover=null;choice=-1;aim=false;meteor=0;queue=[];mobs=[];shots=[];bits=[];notice=0;banked=0
- window.webkit?.messageHandlers?.save?.postMessage(l)
+ saveLevel(l)
 }
 const upgrades=(a)=>floor(prices[a.type]*(a.rank===1?.9:1.28))
 function buy(a,k){
@@ -158,7 +176,7 @@ function step(dt){
  if(!queue.length&&!mobs.length){
  shots=[];aim=false;gold+=38+wave*3;stage=wave===8?'won':'plan';meteor=max(0,meteor-6)
  if(stage==='won'){bells=1.8;timbre()}
- if(stage==='won')window.webkit?.messageHandlers?.save?.postMessage((level+1)%3)
+ if(stage==='won')saveLevel((level+1)%3)
  say('Wave cleared   +'+(38+wave*3)+' gold')
  ;[392,494,587,784].forEach((a,i)=>note(a,.15,.64,a,i*.13))
  }

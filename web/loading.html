@@ -1,0 +1,74 @@
+<style>
+#game-loading {
+  --load-background: radial-gradient(ellipse at 50% 45%, #4b2a25, #211824 68%);
+  --load-text: #fff1bc;
+}
+#game-loading .load-art {
+  position: relative;
+  width: 70px;
+  height: 66px;
+  background: radial-gradient(ellipse at 50% 43%, #f6a34265, transparent 70%);
+}
+#game-loading .load-art i {
+  position: absolute;
+  left: 22px;
+  bottom: 21px;
+  width: 27px;
+  height: 34px;
+  border-radius: 65% 35% 64% 36% / 77% 40% 60% 23%;
+  background: radial-gradient(ellipse at 52% 72%, #fff8ac 0 17%, #ffb643 31%, #f16428 56%, #aa372b 80%);
+  box-shadow: 0 0 20px #ec832c7c;
+  transform-origin: center bottom;
+  animation: briarwatch-flame .65s ease-in-out infinite alternate;
+}
+#game-loading .load-art::after {
+  content: "";
+  position: absolute;
+  bottom: 7px;
+  left: 25px;
+  width: 21px;
+  height: 14px;
+  background: #d99855;
+  clip-path: polygon(0 0, 100% 0, 74% 100%, 26% 100%);
+}
+@keyframes briarwatch-flame {
+  from { transform: rotate(-9deg) scale(.93, 1.04); }
+  to { transform: rotate(9deg) scale(1.05, .88); }
+}
+#game-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 24px;
+  padding: 24px;
+  background: var(--load-background);
+  color: var(--load-text);
+  text-align: center;
+  font: 1.15rem/1.35 Georgia, serif;
+  letter-spacing: .035em;
+}
+#game-loading p { margin: 0; }
+#game-loading button {
+  padding: .5em 1.1em;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+#game-loading.load-failed .load-art { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  #game-loading .load-art,
+  #game-loading .load-art i { animation: none; }
+}
+</style>
+<div id="game-loading">
+  <div class="load-art" aria-hidden="true"><i></i></div>
+  <p role="status">Loading Briarwatch…</p>
+  <button type="button" hidden>Retry</button>
+</div>
+<script defer src="loading.js"></script>
